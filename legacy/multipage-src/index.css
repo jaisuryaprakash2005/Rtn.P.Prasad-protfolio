@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+
+/* ─── Design tokens: taken from the official i5 logo ───
+   charcoal #1d1a1d (lettering) · orange #ff8c16 (tagline) · white paper
+   plus the five finger colours of the logo hand, used only as small accents. */
+@theme {
+  --color-paper: #ffffff;
+  --color-paper-2: #f7f4f0;
+  --color-paper-3: #eee9e3;
+  --color-paper-4: #ddd6ce;
+  --color-paper-5: #aaa3ab;
+  --color-char: #1d1a1d;
+  --color-char-2: #4a454b;
+  --color-char-3: #6c666e;
+  --color-orange: #ff8c16;
+  --color-orange-2: #ffa03d;
+  --color-orange-ink: #b45400;
+  --color-leaf: #7bb662;
+  --color-sky: #66b6be;
+  --color-rose: #f86787;
+  --color-berry: #fa373c;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --gutter: clamp(18px, 5vw, 72px);
+}
+
+html {
+  position: relative;
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-char);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-char);
+}
+
+.gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Film grain: one fixed, cheap layer (very light on paper) */
+.grain {
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+.rail {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor [role='button'] {
+  cursor: none;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(29, 26, 29, 0.18);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(29, 26, 29, 0.08);
+  box-shadow: 0 18px 40px -18px rgba(29, 26, 29, 0.25);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Thin charcoal hairline frame used for editorial panels */
+.hairline {
+  border: 1px solid rgba(29, 26, 29, 0.12);
+}
+
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-orange-ink);
+  outline-offset: 3px;
+}
+
+.light-streak {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 140, 22, 0.75), transparent);
+  filter: blur(0.4px);
+  animation: streak 8s var(--ease-cine) infinite;
+  opacity: 0;
+}
+@keyframes streak {
+  0% { transform: translateX(-40%) scaleX(0.4); opacity: 0; }
+  15% { opacity: 0.85; }
+  45% { transform: translateX(40%) scaleX(1); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #1d1a1d 0%, #1d1a1d 38%, #ff8c16 50%, #1d1a1d 62%, #1d1a1d 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #ff9d37 0%, #ff8c16 45%, #d9620a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .light-streak,
+  .shimmer-text,
+  .marquee {
+    animation: none !important;
+  }
+  .light-streak {
+    display: none;
+  }
+}
+
+/* The five colours of the logo hand, as a thin accent stripe */
+.hand-stripe {
+  background: linear-gradient(90deg, #fa373c 0 20%, #f86787 20% 40%, #ff8c16 40% 60%, #66b6be 60% 80%, #7bb662 80% 100%);
+}

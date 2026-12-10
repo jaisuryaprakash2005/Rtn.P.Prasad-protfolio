@@ -1,0 +1,792 @@
+@import 'tailwindcss';
+
+/* ─── Design tokens ───
+   "Pearl White + Rose Gold", in two lights, switched by the pull cord:
+   · light (default) — pearl white paper, espresso ink, rose-gold accents
+   · dark            — rose gold at night: espresso black, pearl type, blush-gold light
+   Palette: #FFFFFF · #F7F2EF · #D6B5A5 · #B68B78 · #51413B */
+@theme {
+  /* Cormorant Garamond for headings, the name, big numbers and italic accents;
+     Manrope for reading text and the spaced capitals of labels. Tamil falls back to Noto Serif Tamil. */
+  --font-sans: 'Manrope', 'Noto Serif Tamil', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Noto Serif Tamil', 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-tamil: 'Noto Serif Tamil', 'Nirmala UI', 'Latha', serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-pearl: #ffffff;
+  --color-blush: #f7f2ef;
+  --color-champagne: #d6b5a5;
+  --color-rosegold: #b68b78;
+  --color-espresso: #51413b;
+  --color-leaf: #7bb662;
+  --color-sky: #66b6be;
+  --color-rose: #f86787;
+  --color-berry: #fa373c;
+  --color-sun: #ffc93c;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root,
+:root[data-theme='light'] {
+  /* blush paper with deeper espresso ink and a richer rose gold: soft, warm, premium */
+  --bg: #f7f2ef;
+  --surface: #efe5df;
+  --surface-2: #e5d7cf;
+  --fg: #3b2f2a;
+  --muted: #6b5850;
+  --faint: #a8958c;
+  --line: #e0cfc5;
+  --accent: #a97b67;
+  --accent-text: #87594a;
+  --on-accent: #ffffff;
+  --glow: rgba(182, 139, 120, 0.3);
+  --glow-2: rgba(214, 181, 165, 0.35);
+  --shadow: 0 40px 80px -40px rgba(59, 47, 42, 0.38);
+  --name-fade: #eadfd8;
+  --grid: rgba(81, 65, 59, 0.07);
+  --cord: #a97b67;
+  --cord-shade: #d6b5a5;
+  --knob-a: #e7cdbf;
+  --knob-b: #7d5544;
+  --glass: rgba(250, 246, 243, 0.74);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1a1411;
+  --surface: #231b17;
+  --surface-2: #2e241f;
+  --fg: #f7f2ef;
+  --muted: #c2b0a7;
+  --faint: #7a6a62;
+  --line: #3a2f2a;
+  --accent: #d6b5a5;
+  --accent-text: #e6c9ba;
+  --on-accent: #2b211d;
+  --glow: rgba(214, 181, 165, 0.16);
+  --glow-2: rgba(182, 139, 120, 0.1);
+  --shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.85);
+  --name-fade: #2a211d;
+  --grid: rgba(214, 181, 165, 0.07);
+  --cord: #d6b5a5;
+  --cord-shade: #7a6a62;
+  --knob-a: #f7f2ef;
+  --knob-b: #b68b78;
+  --glass: rgba(30, 24, 21, 0.66);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #d6b5a5;
+  color: #51413b;
+}
+
+/* Theme switch fallback (no View Transitions API) */
+html.theme-fade,
+html.theme-fade * {
+  transition:
+    background-color 0.6s var(--ease-out-expo),
+    color 0.6s var(--ease-out-expo),
+    border-color 0.6s var(--ease-out-expo),
+    fill 0.6s var(--ease-out-expo),
+    stroke 0.6s var(--ease-out-expo) !important;
+}
+
+/* Circular reveal from the pull cord */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 999px;
+  font-size: 14px;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+.gutter {
+  padding-left: clamp(16px, 4.5vw, 72px);
+  padding-right: clamp(16px, 4.5vw, 72px);
+}
+
+/* Film grain */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+:root[data-theme='light'] .grain {
+  opacity: 0.035;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5%, 4%); }
+  40% { transform: translate(4%, -6%); }
+  60% { transform: translate(-3%, -3%); }
+  80% { transform: translate(6%, 5%); }
+}
+
+/* Custom cursor hides the system one on fine pointers */
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor [role='button'] {
+  cursor: none;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--fg) 22%, transparent);
+}
+
+.accent-gradient {
+  background: linear-gradient(100deg, #e6c9ba 0%, #d6b5a5 40%, #b68b78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root:not([data-theme='dark']) .accent-gradient {
+  background: linear-gradient(100deg, #b68b78 0%, #8c6452 50%, #51413b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* the rose-gold progress line */
+.hand-stripe {
+  background: linear-gradient(90deg, #51413b, #b68b78 40%, #d6b5a5 75%, #f7f2ef);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Blueprint grid revealed around the cursor in the hero */
+.blueprint {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(220%); }
+}
+.scroll-cue {
+  animation: scroll-cue 2.2s var(--ease-in-out-quart) infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-host:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+.shine-text {
+  background: linear-gradient(90deg, var(--fg) 0%, var(--fg) 40%, var(--accent) 50%, var(--fg) 60%, var(--fg) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+/* Portrait lighting: one cut-out, two lighting identities */
+.portrait {
+  transition: filter 0.9s var(--ease-out-expo);
+  filter: drop-shadow(0 40px 50px rgba(81, 65, 59, 0.2));
+}
+:root[data-theme='dark'] .portrait {
+  filter: brightness(0.96) contrast(1.06) drop-shadow(0 0 0.8px rgba(247, 230, 220, 0.7)) drop-shadow(0 -4px 18px rgba(214, 181, 165, 0.22))
+    drop-shadow(0 40px 60px rgba(0, 0, 0, 0.6));
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain {
+    display: none;
+  }
+}
+
+/* Gold dust drifting through the awards stage */
+@keyframes dust {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.6; }
+  100% { transform: translate3d(var(--dx, 20px), -60vh, 0); opacity: 0; }
+}
+.dust {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #f7e3d8 0%, rgba(214, 181, 165, 0.65) 45%, transparent 70%);
+  animation: dust linear infinite;
+}
+.award-reflect {
+  -webkit-box-reflect: below 14px linear-gradient(transparent 74%, rgba(255, 255, 255, 0.16));
+}
+:root[data-theme='light'] .award-reflect {
+  -webkit-box-reflect: below 14px linear-gradient(transparent 76%, rgba(255, 255, 255, 0.35));
+}
+@media (prefers-reduced-motion: reduce) {
+  .dust { display: none; }
+}
+
+/* headings and display text in the luxury serif */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  font-feature-settings: 'kern', 'liga', 'lnum';
+  letter-spacing: -0.005em; /* Cormorant is drawn tight already; no extra squeeze */
+}
+/* gilded: champagne-to-bronze gold with a slow light passing through it, for the italic accents */
+.gilded {
+  background: linear-gradient(100deg, #b68b78 0%, #d6b5a5 22%, #fbf3ee 32%, #d6b5a5 46%, #b68b78 62%, #e6c9ba 82%, #b68b78 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gild 9s ease-in-out infinite alternate;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-right: 0.06em; /* italic overhang stays inside the painted box */
+}
+:root:not([data-theme='dark']) .gilded {
+  background-image: linear-gradient(100deg, #6e5248 0%, #9c7260 25%, #c79c88 35%, #8c6452 50%, #51413b 70%, #9c7260 100%);
+}
+@keyframes gild {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* the orange accent words, in Cormorant italic */
+.font-serif {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.font-mono {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Investor Relations (/investors/) ───
+   The corporate i5 Groups palette and type, scoped to the investor route by a class on <html>
+   (set in App.tsx), so the portfolio's own look is untouched.
+   Signature Red #8c6452 · Deep Maroon #51413b · Charcoal #222222 · White · Ivory #f7f2ef
+   Manrope for reading text, Cormorant Garamond for headings. Both pull-cord themes are kept. */
+:root.route-investors {
+  --font-sans: 'Manrope', 'Noto Serif Tamil', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --ir-red: #8c6452;
+  --ir-maroon: #51413b;
+  --ir-charcoal: #222222;
+  --ir-ivory: #f7f2ef;
+  --ir-gold: #c9a08c;
+}
+:root.route-investors,
+:root.route-investors[data-theme='dark'] {
+  --bg: #1a1411;
+  --surface: #231b17;
+  --surface-2: #2e241f;
+  --fg: #f7f2ef;
+  --muted: #c2b0a7;
+  --faint: #7a6a62;
+  --line: #3a2f2a;
+  --accent: #8c6452;
+  --accent-text: #e6c9ba;
+  --on-accent: #ffffff;
+  --glow: rgba(140, 100, 82, 0.22);
+  --glow-2: rgba(201, 160, 140, 0.08);
+  --glass: rgba(18, 13, 15, 0.7);
+  --ir-panel: #1e1815;
+}
+/* the investor page's light palette: warm white and ivory, signature red, and a deeper gold that reads on light */
+:root.route-investors[data-theme='light'] {
+  --bg: #f7f2ef;
+  --surface: #efe5df;
+  --surface-2: #e5d7cf;
+  --fg: #3b2f2a;
+  --muted: #6b5850;
+  --faint: #b3a199;
+  --line: #e0cfc5;
+  --accent: #8c6452;
+  --accent-text: #8c6452;
+  --on-accent: #ffffff;
+  --glow: rgba(140, 100, 82, 0.08);
+  --glow-2: rgba(182, 139, 120, 0.14);
+  --glass: rgba(250, 246, 243, 0.82);
+  --ir-panel: #fcfaf8;
+  --ir-gold-deep: #9c7260;
+}
+/* a soft light that follows the pointer across a panel (position set in InvestorRelations.tsx) */
+.ir-spot {
+  position: relative;
+  isolation: isolate;
+}
+.ir-spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* above the panel's own background (isolation), below its content */
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(182, 139, 120, 0.16), rgba(140, 100, 82, 0.05) 40%, transparent 65%);
+}
+.ir-spot:hover::after {
+  opacity: 1;
+}
+/* gold corner brackets that close in around a card on hover */
+.ir-corners {
+  position: relative;
+}
+.ir-corners::before {
+  --c: #c9a08c;
+  --l: 18px;
+  content: '';
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.5s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ir-corners:hover::before,
+.ir-corners:focus-within::before {
+  opacity: 1;
+  transform: scale(1);
+}
+/* a band of light that sweeps across a button on hover */
+.ir-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ir-shine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-110%);
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ir-shine:hover::before {
+  transform: translateX(110%);
+}
+/* the reading-progress line in the header, in the investor palette */
+:root.route-investors .hand-stripe {
+  background: linear-gradient(90deg, #51413b, #8c6452 45%, #c9a08c 80%, #ecdcd3);
+}
+/* slow drifting light for section backgrounds */
+@keyframes ir-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 6%, 0) scale(1.08); }
+}
+.ir-drift {
+  animation: ir-drift 18s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ir-drift { animation: none; }
+}
+/* a thin gold rule used to frame premium panels */
+.ir-goldline {
+  background-image: linear-gradient(90deg, transparent, #c9a08c 20%, #ecdcd3 50%, #c9a08c 80%, transparent);
+}
+:root.route-investors ::selection {
+  background: var(--ir-red);
+  color: #fff;
+}
+:root.route-investors h1,
+:root.route-investors h2,
+:root.route-investors h3,
+:root.route-investors h4,
+:root.route-investors .font-display {
+  letter-spacing: -0.005em;
+}
+:root.route-investors .font-serif {
+  font-weight: 500;
+}
+:root.route-investors body {
+  font-feature-settings: 'kern', 'liga';
+}
+/* the italic accent words: maroon to signature red on ivory, champagne to rose at night */
+:root.route-investors .gilded {
+  background-image: linear-gradient(100deg, #51413b 0%, #8c6452 32%, #b68b78 52%, #8c6452 72%, #51413b 100%);
+}
+:root.route-investors[data-theme='dark'] .gilded,
+:root.route-investors:not([data-theme]) .gilded {
+  background-image: linear-gradient(100deg, #c9a08c 0%, #f3e2c2 30%, #e6c9ba 55%, #c9a08c 80%, #f3e2c2 100%);
+}
+/* panels that stay dark maroon in both themes (hero, chairman, contact) */
+.ir-dark {
+  --fg: #f7f2ef;
+  --muted: #c2b0a7;
+  --faint: #7a6a62;
+  --line: rgba(247, 242, 239, 0.16);
+  --accent-text: #e6c9ba;
+  color: var(--fg);
+}
+.ir-dark .gilded {
+  background-image: linear-gradient(100deg, #c9a08c 0%, #f3e2c2 30%, #e6c9ba 55%, #c9a08c 80%, #f3e2c2 100%) !important;
+}
+.ir-hairline {
+  background-image: linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent);
+}
+/* form controls */
+.ir-field {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--ir-panel);
+  color: var(--fg);
+  padding: 0.85rem 1rem;
+  font-size: 15px;
+  line-height: 1.4;
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+.ir-field::placeholder {
+  color: var(--faint);
+}
+.ir-field:hover {
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
+}
+.ir-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--glow);
+}
+.ir-field[aria-invalid='true'] {
+  border-color: #d14a5e;
+  box-shadow: 0 0 0 3px rgba(209, 74, 94, 0.14);
+}
+select.ir-field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a6192e' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+select.ir-field option {
+  background: var(--ir-panel);
+  color: var(--fg);
+}
+@keyframes ir-pulse {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.ir-pulse {
+  animation: ir-pulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* ─── Pearl & rose-gold motion ─── */
+/* frosted header bar once the page has scrolled */
+.nav-frost {
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgba(59, 47, 42, 0.4);
+}
+/* a band of rose-gold light that sweeps across primary buttons every few seconds, and on hover */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 244, 238, 0.15) 56%, transparent 70%);
+  transform: translateX(-120%);
+  animation: sheen 5.5s var(--ease-in-out-quart) 3s infinite;
+}
+.sheen:hover::after {
+  animation: sheen-once 0.9s var(--ease-out-expo);
+}
+@keyframes sheen {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes sheen-once {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+/* slow-drifting blush and champagne light in the hero */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  will-change: transform;
+  animation: orb-drift var(--orb-t, 22s) ease-in-out infinite alternate;
+}
+@keyframes orb-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(var(--orb-x, 6vw), var(--orb-y, -4vh), 0) scale(1.12); }
+  100% { transform: translate3d(calc(var(--orb-x, 6vw) * -0.6), calc(var(--orb-y, -4vh) * -0.8), 0) scale(0.94); }
+}
+/* tiny rose-gold sparkles that twinkle around the name */
+.twinkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff 0 18%, transparent 20%), conic-gradient(from 45deg, transparent 0 20%, var(--accent) 22% 28%, transparent 30% 45%, var(--accent) 47% 53%, transparent 55% 70%, var(--accent) 72% 78%, transparent 80% 95%, var(--accent) 97%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation: twinkle var(--tw-t, 3.2s) ease-in-out var(--tw-d, 0s) infinite;
+  opacity: 0;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1) rotate(90deg); }
+}
+/* soft lift for cards on hover (fine pointers) */
+@media (hover: hover) and (pointer: fine) {
+  .lift {
+    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px -30px rgba(81, 65, 59, 0.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheen::after,
+  .orb,
+  .twinkle {
+    animation: none;
+  }
+  .twinkle {
+    display: none;
+  }
+}
+/* phones: lighter effects, comfortable tap targets, no sideways overflow */
+@media (max-width: 767px) {
+  .grain {
+    display: none;
+  }
+  .orb {
+    filter: blur(40px);
+  }
+  .glass {
+    backdrop-filter: blur(10px) saturate(130%);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+  }
+}
+
+/* ─── Espresso bands: deep, premium sections inside the light page ─── */
+.espresso {
+  --bg: #2a211d;
+  --surface: #31261f;
+  --surface-2: #3d3029;
+  --fg: #f7f2ef;
+  --muted: #cdbab0;
+  --faint: #8d7a71;
+  --line: rgba(214, 181, 165, 0.2);
+  --accent: #d6b5a5;
+  --accent-text: #e6c9ba;
+  --on-accent: #2a211d;
+  --glow: rgba(214, 181, 165, 0.16);
+  --glow-2: rgba(182, 139, 120, 0.12);
+  --grid: rgba(214, 181, 165, 0.07);
+  --glass: rgba(42, 33, 29, 0.66);
+  --shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.75);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+:root[data-theme='dark'] .espresso {
+  --bg: #120e0c;
+  --surface: #1a1411;
+}
+.espresso .gilded {
+  background-image: linear-gradient(100deg, #b68b78 0%, #d6b5a5 22%, #fbf3ee 32%, #d6b5a5 46%, #b68b78 62%, #e6c9ba 82%, #b68b78 100%) !important;
+}
+.espresso .accent-gradient {
+  background: linear-gradient(100deg, #f7f2ef 0%, #d6b5a5 40%, #b68b78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.espresso .award-reflect {
+  -webkit-box-reflect: below 14px linear-gradient(transparent 74%, rgba(255, 255, 255, 0.16));
+}
+/* social icon buttons */
+.social-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s var(--ease-out-expo), border-color 0.4s, transform 0.5s var(--ease-out-expo);
+}
+.social-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #d6b5a5, #a97b67 60%, #51413b);
+  transform: scale(0);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.social-btn:hover,
+.social-btn:focus-visible {
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+.social-btn:hover::before,
+.social-btn:focus-visible::before {
+  transform: scale(1);
+}
+/* Tailwind resolves --color-* once on :root; re-point them here so utilities like bg-bg and
+   text-muted pick up a band's own colours instead of the page's. */
+.espresso,
+.ir-dark {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+}
+/* labelled social pills: the round icon fills when the whole pill is hovered */
+.social-in-pill {
+  width: 32px;
+  height: 32px;
+}
+.social-pill:hover .social-in-pill,
+.social-pill:focus-visible .social-in-pill {
+  color: #fff;
+  border-color: transparent;
+}
+.social-pill:hover .social-in-pill::before,
+.social-pill:focus-visible .social-in-pill::before {
+  transform: scale(1);
+}
