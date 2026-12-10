@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { contact, site, waLink } from '../../data/company';
-import { divisions } from '../../data/divisions';
+import { ventures } from '../../data/ventures';
 import { useSmoothScroll } from '../../hooks/smoothScroll';
 import { EASE, Magnetic, Reveal, SectionLabel } from '../ui/motion';
 import { I5Mark } from '../ui/I5Logo';
@@ -124,8 +124,8 @@ export default function Contact() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
           <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">The i5 Group of Companies</p>
-          <div className="flex items-center gap-3">
-            {divisions.map((d) => (
+          <div className="flex flex-wrap items-center gap-3">
+            {ventures.map((d) => (
               <a key={d.id} href={d.website.href} target="_blank" rel="noreferrer" aria-label={`${d.name} website`} className="grid h-14 w-20 place-items-center rounded-xl bg-white p-1.5 transition-transform duration-500 hover:-translate-y-1">
                 <img src={d.logo} alt="" referrerPolicy="no-referrer" loading="lazy" className="max-h-full max-w-full object-contain" />
               </a>

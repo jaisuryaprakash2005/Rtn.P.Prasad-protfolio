@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { divisions, type Division } from '../../data/divisions';
+import { ventures, type Venture } from '../../data/ventures';
 import { I5Mark } from '../ui/I5Logo';
 import { EASE, SectionLabel, SplitWords, Tilt } from '../ui/motion';
 
@@ -8,13 +8,13 @@ const DRAW_FROM = { pathLength: 0, opacity: 0 } as never;
 const DRAW_TO = { pathLength: 1, opacity: 1 } as never;
 
 /** A logo, one line, and the whole tile is a link to that company's website. */
-function VentureTile({ d, i }: { d: Division; i: number }) {
+function VentureTile({ d, i }: { d: Venture; i: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 90, rotateX: 28 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 1.2, delay: 0.15 + i * 0.12, ease: EASE }}
+      transition={{ duration: 1.2, delay: 0.15 + (i % 3) * 0.12, ease: EASE }}
       style={{ transformPerspective: 1200 }}
     >
       <Tilt max={7} glare={false} className="h-full rounded-[28px]">
@@ -32,7 +32,7 @@ function VentureTile({ d, i }: { d: Division; i: number }) {
           <span aria-hidden="true" className="absolute inset-x-6 top-0 h-[3px] origin-left scale-x-0 rounded-b-full transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" style={{ background: d.hue }} />
 
           <div className="relative flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
-            <span>0{i + 1}</span>
+            <span>{String(i + 1).padStart(2, '0')}</span>
             <span className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[color:var(--hue)] group-hover:text-white">
               <ArrowUpRight size={16} aria-hidden="true" />
             </span>
@@ -67,7 +67,7 @@ export default function Ventures() {
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <div>
           <SectionLabel index="03">The Group</SectionLabel>
-          <SplitWords as="h2" text="Three companies. _One promise._" className="mt-8 text-[clamp(2.7rem,6.8vw,6.4rem)] leading-[0.95] font-semibold tracking-[-0.025em]" />
+          <SplitWords as="h2" text="Six companies. _One promise._" className="mt-8 text-[clamp(2.7rem,6.8vw,6.4rem)] leading-[0.95] font-semibold tracking-[-0.025em]" />
           <span id="ventures-title" className="sr-only">
             The i5 Group of Companies
           </span>
@@ -75,7 +75,7 @@ export default function Ventures() {
         <p className="max-w-[34ch] text-muted">Tap a logo to visit the company’s website.</p>
       </div>
 
-      {/* the i5 hand at the root, branching to its three companies */}
+      {/* the i5 hand at the root, branching to its six companies */}
       <div className="mt-14 flex flex-col items-center" aria-hidden="true">
         <motion.div initial={{ scale: 0.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease: EASE }} className="flex items-center gap-3">
           <I5Mark className="h-14 w-auto" />
@@ -90,7 +90,7 @@ export default function Ventures() {
               key={path}
               d={path}
               fill="none"
-              stroke={divisions[i].hue}
+              stroke={ventures[i].hue}
               strokeWidth="2"
               strokeDasharray="1 0"
               vectorEffect="non-scaling-stroke"
@@ -104,8 +104,8 @@ export default function Ventures() {
         <div className="mt-4 h-10 w-px bg-line md:hidden" />
       </div>
 
-      <div className="mt-2 grid gap-5 md:grid-cols-3">
-        {divisions.map((d, i) => (
+      <div className="mt-2 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
+        {ventures.map((d, i) => (
           <VentureTile key={d.id} d={d} i={i} />
         ))}
       </div>
