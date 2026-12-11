@@ -65,7 +65,11 @@ export default function AutoScroll({ ready }: { ready: boolean }) {
       const atEnd = window.scrollY >= max - 2;
       // the page moved without us (scrollbar drag, a link, find-in-page): treat it as the visitor taking over
       if (Math.abs(window.scrollY - pos.current) > 12) hold();
-      const blocked = !lenis || isLocked() || document.hidden || now < holdUntil.current;
+      // never move the page while the visitor is filling in a form (inputs, the Turnstile frame)
+      const active = document.activeElement as HTMLElement | null;
+      const typing = !!active && (/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(active.tagName) || active.isContentEditable);
+      if (typing) hold();
+      const blocked = !lenis || isLocked() || document.hidden || typing || now < holdUntil.current;
       if (atEnd) show('end');
       else if (blocked) {
         show('holding');

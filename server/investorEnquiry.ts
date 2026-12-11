@@ -29,7 +29,7 @@ export type EnquiryEnv = {
 };
 
 export type Delivery = { name: string; send: (enquiry: Enquiry, reference: string, meta: Meta) => Promise<void> };
-type Meta = { receivedAt: string; country: string | null; userAgent: string | null };
+export type Meta = { receivedAt: string; country: string | null; userAgent: string | null };
 
 const MAX_BODY = 16 * 1024;
 
@@ -51,20 +51,90 @@ function makeReference() {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-function rows(e: Enquiry, reference: string, meta: Meta): [string, string][] {
+/** "11 Dec 2026, 4:05 pm IST": the time the team reads, not a UTC timestamp. */
+function istTime(iso: string) {
+  try {
+    return `${new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso))} IST`;
+  } catch {
+    return iso;
+  }
+}
+
+type Section = { title: string; rows: [label: string, value: string, href?: string][] };
+
+/** The enquiry grouped the way the team works through it: who, what they want, what they said. */
+function sections(e: Enquiry, reference: string, meta: Meta): Section[] {
+  const tel = e.phone.replace(/\s+/g, '');
   return [
-    ['Reference', reference],
-    ['Received', meta.receivedAt],
-    ['Name', e.fullName],
-    ['Email', e.email],
-    ['Phone', e.phone],
-    ['Category', e.categoryLabel],
-    ['Country of residence', e.country || '—'],
-    ['Areas of interest', e.interests.map((i) => i.label).join(', ') || '—'],
-    ['Indicative budget', e.budget?.label ?? '—'],
-    ['Message', e.message || '—'],
-    ['Consent to contact', 'Yes'],
+    {
+      title: 'Investor details',
+      rows: [
+        ['Full name', e.fullName],
+        ['Email', e.email, `mailto:${e.email}`],
+        ['Phone', e.phone, `tel:${tel}`],
+        ['Country of residence', e.country || 'Not given'],
+      ],
+    },
+    {
+      title: 'Investment interest',
+      rows: [
+        ['Investor category', e.categoryLabel],
+        ['Areas of interest', e.interests.map((i) => i.label).join(', ') || 'Not given'],
+        ['Indicative budget', e.budget?.label ?? 'Not given'],
+      ],
+    },
+    { title: 'Message', rows: [['Message', e.message || 'No message was written.']] },
+    {
+      title: 'Submission',
+      rows: [
+        ['Reference', reference],
+        ['Received', istTime(meta.receivedAt)],
+        ['Consent to be contacted', 'Yes'],
+        ...(meta.country ? ([['Sent from (country code)', meta.country]] as [string, string][]) : []),
+      ],
+    },
   ];
+}
+
+/** Builds the notification email: subject, a structured HTML layout and a plain-text copy. */
+export function buildEnquiryEmail(e: Enquiry, reference: string, meta: Meta) {
+  const list = sections(e, reference, meta);
+  const tel = e.phone.replace(/\s+/g, '');
+  const wa = `https://wa.me/${tel.replace(/^\+/, '')}`;
+  const cell = 'padding:10px 16px;border-top:1px solid #efe6dc;font:14px/1.5 Arial,Helvetica,sans-serif;color:#2b211d;vertical-align:top';
+  const block = (sec: Section) => {
+    if (sec.title === 'Message') {
+      return `<tr><td style="padding:22px 24px 0"><div style="font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9c7260;margin-bottom:8px">Message</div><div style="background:#fbf8f4;border-left:3px solid #c9a08c;border-radius:6px;padding:14px 16px;font:14px/1.6 Arial,Helvetica,sans-serif;color:#2b211d;white-space:pre-wrap">${esc(sec.rows[0][1])}</div></td></tr>`;
+    }
+    const body = sec.rows
+      .map(([k, v, href]) => `<tr><td width="38%" style="${cell};color:#7a6a62;font-weight:600">${esc(k)}</td><td style="${cell}">${href ? `<a href="${esc(href)}" style="color:#8c6452;text-decoration:none;font-weight:600">${esc(v)}</a>` : esc(v)}</td></tr>`)
+      .join('');
+    return `<tr><td style="padding:22px 24px 0"><div style="font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#9c7260;margin-bottom:8px">${esc(sec.title)}</div><table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #efe6dc;border-radius:8px">${body}</table></td></tr>`;
+  };
+  const button = (href: string, label: string, bg: string) =>
+    `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:999px;background:${bg};color:#ffffff;font:600 13px Arial,sans-serif;text-decoration:none">${esc(label)}</a>`;
+
+  const html = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f5efe8">
+<table width="100%" cellspacing="0" cellpadding="0" style="background:#f5efe8;padding:24px 12px"><tr><td align="center">
+<table width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #ecdfd7">
+<tr><td style="background:#51413b;padding:22px 24px">
+<div style="font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#e6c7b5">i5 Groups · Investor Relations</div>
+<div style="font:700 22px Arial,sans-serif;color:#ffffff;margin-top:6px">New investor enquiry</div>
+<div style="font:13px Arial,sans-serif;color:#e6d8cf;margin-top:6px">${esc(e.fullName)} · ${esc(e.categoryLabel)} · ${esc(istTime(meta.receivedAt))}</div>
+</td></tr>
+<tr><td style="padding:18px 24px 0">${button(`mailto:${e.email}?subject=${encodeURIComponent(`Your i5 Groups enquiry (${reference})`)}`, 'Reply by email', '#8c6452')}${button(`tel:${tel}`, 'Call', '#51413b')}${button(wa, 'WhatsApp', '#25d366')}</td></tr>
+${list.map(block).join('\n')}
+<tr><td style="padding:22px 24px 24px;font:12px/1.5 Arial,sans-serif;color:#9a8b83">Sent from the Investor Relations form on the i5 Groups website. Replying to this email answers the investor directly.</td></tr>
+</table></td></tr></table></body></html>`;
+
+  const text = [
+    'NEW INVESTOR ENQUIRY',
+    '',
+    ...list.flatMap((sec) => [`== ${sec.title.toUpperCase()} ==`, ...sec.rows.map(([k, v]) => (sec.title === 'Message' ? v : `${k}: ${v}`)), '']),
+    'Reply to this email to answer the investor directly.',
+  ].join('\n');
+
+  return { subject: `New investor enquiry: ${e.fullName} · ${e.categoryLabel} (${reference})`, html, text };
 }
 
 export function resendDelivery(env: EnquiryEnv): Delivery | null {
@@ -73,9 +143,7 @@ export function resendDelivery(env: EnquiryEnv): Delivery | null {
   return {
     name: 'email',
     async send(e, reference, meta) {
-      const table = rows(e, reference, meta)
-        .map(([k, v]) => `<tr><th align="left" style="padding:6px 12px;background:#F3EDE4;font:600 13px sans-serif;vertical-align:top">${esc(k)}</th><td style="padding:6px 12px;font:14px sans-serif;white-space:pre-wrap">${esc(v)}</td></tr>`)
-        .join('');
+      const { subject, html, text } = buildEnquiryEmail(e, reference, meta);
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
@@ -83,9 +151,9 @@ export function resendDelivery(env: EnquiryEnv): Delivery | null {
           from: env.IR_NOTIFY_FROM || 'i5 Investor Relations <onboarding@resend.dev>',
           to,
           reply_to: e.email,
-          subject: `Investor enquiry · ${e.categoryLabel} · ${e.fullName} (${reference})`,
-          html: `<div style="font-family:sans-serif"><h2 style="color:#A6192E;margin:0 0 12px">New investor enquiry</h2><table cellspacing="0" style="border-collapse:collapse;border:1px solid #e5dccf">${table}</table></div>`,
-          text: rows(e, reference, meta).map(([k, v]) => `${k}: ${v}`).join('\n'),
+          subject,
+          html,
+          text,
         }),
       });
       if (!res.ok) throw new Error(`Resend answered ${res.status}`);

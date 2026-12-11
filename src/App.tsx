@@ -115,7 +115,7 @@ export default function App() {
           {!investors && <PullCord />}
           <Nav ready={ready} route={route} />
           <Cursor />
-          {!investors && <AutoScroll ready={ready} />}
+          <AutoScroll ready={ready} />
           <main id="main">
             {investors ? (
               <ErrorBoundary name="investor-relations" fallback={<InvestorFallback />}>

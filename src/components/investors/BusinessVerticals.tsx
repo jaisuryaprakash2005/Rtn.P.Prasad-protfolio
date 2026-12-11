@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, MousePointerClick } from 'lucide-react';
-import { divisionById } from '../../data/divisions';
+import { divisionById, type DivisionId } from '../../data/divisions';
 import { groupName, verticals, type Vertical } from '../../data/investors';
 import { EASE, Reveal } from '../ui/motion';
 import { IrHeading } from './shared';
 
 /** One company as its logo alone, set on an ivory plaque; the whole plaque opens the company's website. */
 function LogoPlaque({ v, i }: { v: Vertical; i: number }) {
-  const hue = divisionById(v.id).hue;
+  const hue = v.hue ?? divisionById(v.id as DivisionId).hue;
   return (
     <motion.li
       initial={{ opacity: 0, y: 50, scale: 0.96 }}
@@ -65,7 +65,7 @@ export default function BusinessVerticals() {
         <IrHeading index="01" label="Corporate Overview" text="One Vision. _Multiple Growth_ Opportunities." id="ir-overview-title" />
         <Reveal delay={0.15}>
           <p className="max-w-[52ch] text-[17px] leading-relaxed text-muted">
-            {groupName} brings together land development, construction and a flagship plotted community, so one group can take a customer from an approved plot to a finished home. Each business is
+            {groupName} brings together land development, construction and a flagship plotted community, alongside a property channel partner, digital marketing and an event venue, so one group can take a customer from an approved plot to a finished home. Each business is
             run through its own website and team.
           </p>
         </Reveal>
@@ -89,7 +89,7 @@ export default function BusinessVerticals() {
             </p>
           </div>
 
-          <ul className="relative mt-8 grid gap-5 sm:grid-cols-3 md:mt-10 lg:gap-7">
+          <ul className="relative mt-8 grid gap-5 sm:grid-cols-2 md:mt-10 lg:grid-cols-3 lg:gap-7">
             {verticals.map((v, i) => (
               <LogoPlaque key={v.id} v={v} i={i} />
             ))}

@@ -53,13 +53,13 @@ export const irHero = {
   /** Official facts shown along the bottom of the hero. */
   facts: [
     { label: 'Building since', value: '2010' },
-    { label: 'Business verticals', value: '3' },
+    { label: 'Group companies', value: '6' },
     { label: 'Corporate office', value: 'Chennai' },
   ],
 };
 
 export type Vertical = {
-  id: 'housing' | 'builders' | 'global-city';
+  id: 'housing' | 'builders' | 'global-city' | 'probridge' | 'sasa-digitals' | 'sasa-party-hall';
   name: string;
   tag: string;
   intro: string;
@@ -67,8 +67,10 @@ export type Vertical = {
   strategic: string;
   href: string;
   hrefLabel: string;
-  image: { src: string; alt: string };
+  image?: { src: string; alt: string };
   logo: string;
+  /** Brand colour for the logo plaque; the i5 divisions take theirs from divisions.ts. */
+  hue?: string;
 };
 
 export const verticals: Vertical[] = [
@@ -109,6 +111,42 @@ export const verticals: Vertical[] = [
     hrefLabel: 'i5housing.com · Global City',
     image: { src: H('/images/plots/i5-global-city/gallery1.webp'), alt: 'The i5 Global City entrance arch, Maduranthakam' },
     logo: H('/images/plots/i5-global-city/logo.svg'),
+  },
+  {
+    id: 'probridge',
+    name: 'Probridge',
+    tag: 'Property channel partner',
+    intro: 'Authorised channel partner for buying, selling and renting property, without brokerage.',
+    activities: ['Buying', 'Selling', 'Renting'],
+    strategic: 'The group’s property channel partner.',
+    href: 'https://www.probridge.co.in/test/',
+    hrefLabel: 'probridge.co.in',
+    logo: '/media/logo-probridge.webp',
+    hue: '#c8901c',
+  },
+  {
+    id: 'sasa-digitals',
+    name: 'SASA Digitals',
+    tag: 'Digital marketing',
+    intro: 'Websites, branding, social media and paid campaigns that grow brands.',
+    activities: ['Websites', 'Branding', 'Social media', 'Paid campaigns'],
+    strategic: 'The group’s digital marketing company.',
+    href: 'https://www.sasadigitals.com/',
+    hrefLabel: 'sasadigitals.com',
+    logo: '/media/logo-sasa-digitals.webp',
+    hue: '#1a7cf0',
+  },
+  {
+    id: 'sasa-party-hall',
+    name: 'SASA Party Hall',
+    tag: 'Event venue',
+    intro: 'A luxury event venue and wedding hall for celebrations of every size.',
+    activities: ['Weddings', 'Receptions', 'Celebrations'],
+    strategic: 'The group’s event venue and wedding hall.',
+    href: 'https://www.sasapartyhall.com/',
+    hrefLabel: 'sasapartyhall.com',
+    logo: '/media/logo-sasa-party-hall.webp',
+    hue: '#d4246e',
   },
 ];
 
