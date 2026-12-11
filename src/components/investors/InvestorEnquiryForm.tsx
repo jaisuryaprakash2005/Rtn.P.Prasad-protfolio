@@ -388,10 +388,11 @@ export default function InvestorEnquiryForm() {
                 <textarea id="ir-message" name="message" rows={4} maxLength={MESSAGE_MAX} placeholder="Tell us about your interest, preferred locations or a good time to call." className="ir-field resize-y" value={values.message} onChange={(e) => set('message', e.target.value)} onBlur={() => blur('message')} {...aria('message')} />
               </Field>
 
-              {/* honeypot: hidden from people and assistive tech; bots fill it */}
+              {/* honeypot: hidden from people and assistive tech; bots fill it. Its label and name must not look like
+                  a company, website, address or name field, or browser autofill fills it and a real visitor is refused. */}
               <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label htmlFor="ir-website">Company website</label>
-                <input id="ir-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))} />
+                <label htmlFor="ir-hp">Leave this field empty</label>
+                <input id="ir-hp" name="ir_hp_field" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" value={values.website} onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))} />
               </div>
 
               <div className="sm:col-span-2">
