@@ -17,14 +17,14 @@ function VentureTile({ d, i }: { d: Venture; i: number }) {
       transition={{ duration: 1.2, delay: 0.15 + (i % 3) * 0.12, ease: EASE }}
       style={{ transformPerspective: 1200 }}
     >
-      <Tilt max={7} glare={false} className="h-full rounded-[28px]">
+      <Tilt max={7} glare={false} className="h-full rounded-[20px] sm:rounded-[28px]">
         <a
           href={d.website.href}
           target="_blank"
           rel="noreferrer"
           data-cursor="link"
           aria-label={`${d.name}: ${d.oneLine} Visit ${d.website.label} (opens in a new tab)`}
-          className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface p-5 transition-colors duration-500 hover:border-[color:var(--hue)] md:p-6"
+          className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface p-3 transition-colors duration-500 hover:border-[color:var(--hue)] sm:rounded-[28px] sm:p-5 md:p-6"
           style={{ ['--hue' as string]: d.hue }}
         >
           {/* brand colour rising from below on hover */}
@@ -33,12 +33,12 @@ function VentureTile({ d, i }: { d: Venture; i: number }) {
 
           <div className="relative flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
             <span>{String(i + 1).padStart(2, '0')}</span>
-            <span className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[color:var(--hue)] group-hover:text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-line text-fg transition-all sm:h-10 sm:w-10 duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[color:var(--hue)] group-hover:text-white">
               <ArrowUpRight size={16} aria-hidden="true" />
             </span>
           </div>
 
-          <div className="relative mt-5 grid aspect-[16/10] place-items-center overflow-hidden rounded-[20px] bg-white p-6 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.05)]">
+          <div className="relative mt-3 grid aspect-[16/10] place-items-center overflow-hidden rounded-[14px] bg-white p-3 sm:mt-5 sm:rounded-[20px] sm:p-6 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.05)]">
             {/* light passing over the logo */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-black/[0.06] to-transparent transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-[520%]" />
             <img
@@ -50,9 +50,9 @@ function VentureTile({ d, i }: { d: Venture; i: number }) {
             />
           </div>
 
-          <h3 className="relative mt-6 text-[1.7rem] leading-tight font-semibold sm:text-[1.9rem] tracking-[-0.015em]">{d.name}</h3>
-          <p className="relative mt-2 text-muted">{d.oneLine}</p>
-          <p className="relative mt-auto pt-6 font-mono text-xs tracking-[0.1em] text-accent-text">
+          <h3 className="relative mt-3 text-[1.2rem] leading-tight font-semibold tracking-[-0.015em] sm:mt-6 sm:text-[1.9rem]">{d.name}</h3>
+          <p className="relative mt-1.5 text-[13px] leading-snug text-muted sm:mt-2 sm:text-base sm:leading-normal">{d.oneLine}</p>
+          <p className="relative mt-auto truncate pt-3 font-mono text-[10px] tracking-[0.06em] text-accent-text sm:pt-6 sm:text-xs sm:tracking-[0.1em]">
             <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">{d.website.label}</span>
           </p>
         </a>
@@ -104,7 +104,7 @@ export default function Ventures() {
         <div className="mt-4 h-10 w-px bg-line md:hidden" />
       </div>
 
-      <div className="mt-2 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
+      <div className="mt-2 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
         {ventures.map((d, i) => (
           <VentureTile key={d.id} d={d} i={i} />
         ))}

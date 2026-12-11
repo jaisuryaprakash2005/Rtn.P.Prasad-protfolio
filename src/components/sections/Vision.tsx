@@ -78,18 +78,18 @@ export default function Vision() {
               </figure>
             </Reveal>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {statements.values.map((v, i) => {
               const Icon = ICONS[i % ICONS.length];
               return (
                 <Reveal key={v.title} delay={i * 0.1}>
                   <Tilt className="h-full rounded-3xl">
-                    <div className="group h-full rounded-3xl border border-line bg-surface p-7 transition-colors duration-500 hover:border-accent/50">
-                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-bg text-accent transition-transform duration-700 group-hover:rotate-[360deg]">
+                    <div className="group h-full rounded-3xl border border-line bg-surface p-4 sm:p-7 transition-colors duration-500 hover:border-accent/50">
+                      <span className="grid h-10 w-10 place-items-center rounded-2xl bg-bg text-accent sm:h-12 sm:w-12 transition-transform duration-700 group-hover:rotate-[360deg]">
                         <Icon size={20} aria-hidden="true" />
                       </span>
-                      <h3 className="mt-8 text-2xl font-semibold tracking-[-0.02em]">{v.title}</h3>
-                      <p className="mt-2 text-muted">{v.text}</p>
+                      <h3 className="mt-5 text-lg leading-tight font-semibold tracking-[-0.02em] sm:mt-8 sm:text-2xl">{v.title}</h3>
+                      <p className="mt-1.5 text-[13px] leading-snug text-muted sm:mt-2 sm:text-base">{v.text}</p>
                     </div>
                   </Tilt>
                 </Reveal>

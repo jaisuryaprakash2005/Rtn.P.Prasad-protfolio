@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Check, Pause, Play, Sparkle } from 'lucide-react';
 import { md } from '../../data/leadership';
-import { about, verifiedStats } from '../../data/company';
+import { about } from '../../data/company';
 import { marqueeHonours } from '../../data/portfolio';
 import { Counter, EASE, Reveal, ScrollWords, SectionLabel, SplitWords, Tilt } from '../ui/motion';
 import VelocityMarquee from '../ui/VelocityMarquee';
@@ -93,7 +93,7 @@ function FounderFilm() {
           <Viewfinder show={seen} />
 
           <motion.div
-            className="absolute top-10 left-10 z-20 flex items-center gap-2 rounded-full bg-black/45 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-white uppercase backdrop-blur-md"
+            className="absolute top-10 left-10 z-20 hidden items-center gap-2 rounded-full sm:flex bg-black/45 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-white uppercase backdrop-blur-md"
             initial={{ opacity: 0, y: -10 }}
             animate={seen ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 1.4, ease: EASE }}
@@ -122,9 +122,9 @@ function FounderFilm() {
           </div>
         </motion.div>
       </Tilt>
-      <Reveal delay={0.3} className="glass absolute -top-6 -right-3 z-30 rounded-2xl px-5 py-4 md:-right-8">
+      <Reveal delay={0.3} className="glass absolute -top-5 right-3 z-30 rounded-2xl px-4 py-3 sm:-top-6 sm:-right-3 sm:px-5 sm:py-4 md:-right-8">
         <p className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">Record</p>
-        <p className="font-display text-4xl font-semibold">
+        <p className="font-display text-3xl font-semibold sm:text-4xl">
           <Counter to={100} />
           <span className="text-accent-text"> plots</span>
         </p>
@@ -182,19 +182,6 @@ export default function About() {
               </motion.li>
             ))}
           </ul>
-
-          <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line">
-            {verifiedStats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.08} className="group relative bg-bg p-6 transition-colors duration-500 hover:bg-surface md:p-8">
-                <p className="font-display text-[clamp(2.8rem,5.6vw,4.8rem)] leading-none font-semibold">
-                  <Counter to={s.value} />
-                  <span className="text-accent-text">{s.suffix}</span>
-                </p>
-                <p className="mt-3 text-sm text-muted">{s.label}</p>
-                <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-accent transition-[width] duration-700 group-hover:w-full" />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </div>
     </section>

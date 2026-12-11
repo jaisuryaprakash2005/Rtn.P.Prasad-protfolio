@@ -76,25 +76,27 @@ export default function Contact() {
           </motion.div>
         </div>
 
-        <div className="mt-20 grid gap-4 md:grid-cols-3">
+        <div className="mt-14 grid gap-3 sm:gap-4 md:mt-20 md:grid-cols-3">
           {cards.map((c, i) => (
-            <Reveal key={c.label} delay={i * 0.08} className="group rounded-3xl border border-line bg-bg p-7 transition-colors duration-500 hover:border-accent/60">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-surface text-accent transition-transform duration-500 group-hover:-rotate-12">
+            <Reveal key={c.label} delay={i * 0.08} className="group flex items-center gap-4 rounded-3xl border border-line bg-bg p-4 transition-colors duration-500 hover:border-accent/60 sm:p-5 md:block md:p-7">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-surface text-accent transition-transform duration-500 group-hover:-rotate-12">
                 <c.icon size={18} aria-hidden="true" />
               </span>
-              <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-muted uppercase">{c.label}</p>
+              <div className="min-w-0">
+                <p className="font-mono md:mt-6 text-[11px] tracking-[0.2em] text-muted uppercase">{c.label}</p>
               {c.lines.map((l) => (
-                <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="mt-1 block text-xl font-medium tracking-[-0.02em] break-all transition-colors hover:text-accent-text">
+                <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="mt-0.5 block text-lg font-medium tracking-[-0.02em] break-all transition-colors hover:text-accent-text md:mt-1 md:text-xl">
                   {l.text}
                 </a>
               ))}
+              </div>
             </Reveal>
           ))}
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-3 grid gap-3 sm:mt-4 sm:gap-4 md:grid-cols-2">
           {contact.offices.map((o, i) => (
-            <Reveal key={o.name} delay={i * 0.08} className="flex flex-col justify-between gap-6 rounded-3xl border border-line bg-bg p-7 sm:flex-row sm:items-end">
+            <Reveal key={o.name} delay={i * 0.08} className="flex flex-col justify-between gap-4 rounded-3xl border border-line bg-bg p-5 sm:flex-row sm:items-end sm:gap-6 md:p-7">
               <div>
                 <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
                   <MapPin size={13} className="text-accent" aria-hidden="true" /> {o.name}
@@ -114,7 +116,7 @@ export default function Contact() {
           ))}
         </div>
 
-        <Reveal className="mt-16 flex flex-col gap-6 rounded-3xl border border-line bg-surface-2/60 p-7 lg:flex-row lg:items-center lg:justify-between">
+        <Reveal className="mt-10 flex flex-col gap-5 rounded-3xl border border-line bg-surface-2/60 p-5 sm:mt-16 sm:gap-6 md:p-7 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Follow Rtn. P. Prasad</p>
             <p className="mt-2 font-display text-2xl font-semibold">Stories, site visits and milestones, first-hand.</p>

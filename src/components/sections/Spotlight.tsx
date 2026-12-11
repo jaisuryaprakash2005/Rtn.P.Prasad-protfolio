@@ -12,24 +12,24 @@ function VideoTile({ id, title, meta, big = false }: { id: string; title: string
   const { openVideo } = useOverlays();
   return (
     <button type="button" data-cursor="play" onClick={() => openVideo({ id, title })} className="group block w-full text-left" aria-label={`Play video: ${title}`}>
-      <div className={`relative overflow-hidden rounded-[24px] bg-surface-2 ${big ? 'aspect-[16/10]' : 'aspect-video'}`}>
+      <div className={`relative overflow-hidden bg-surface-2 ${big ? 'aspect-[16/10] rounded-[24px]' : 'aspect-video rounded-[14px] sm:rounded-[24px]'}`}>
         <Img src={ytThumb(id, big ? 'sd' : 'hq')} fallback={ytThumb(id, 'hq')} alt="" className="h-full w-full scale-[1.02] object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/10" />
-        <span className={`absolute grid place-items-center rounded-full bg-accent text-on-accent transition-transform duration-500 group-hover:scale-110 ${big ? 'top-1/2 left-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2' : 'top-4 right-4 h-11 w-11'}`}>
+        <span className={`absolute grid place-items-center rounded-full bg-accent text-on-accent transition-transform duration-500 group-hover:scale-110 ${big ? 'top-1/2 left-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 sm:h-24 sm:w-24' : 'top-2 right-2 h-8 w-8 sm:top-4 sm:right-4 sm:h-11 sm:w-11'}`}>
           {big && <span className="absolute inset-0 animate-ping rounded-full bg-accent/40" />}
           <Play size={big ? 26 : 14} className="relative translate-x-[2px]" fill="currentColor" />
         </span>
         {big && (
-          <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
+          <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6 md:p-8">
             <p className="font-mono text-[11px] tracking-[0.2em] text-white/70 uppercase">Documentary · Featured</p>
             <p className="mt-2 max-w-[24ch] font-display text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.02] font-semibold">{title}</p>
           </div>
         )}
       </div>
       {!big && (
-        <div className="mt-3">
-          {meta && <p className="font-mono text-[10px] tracking-[0.2em] text-faint uppercase">{meta}</p>}
-          <p className="mt-1 leading-snug font-medium transition-colors group-hover:text-accent-text">{title}</p>
+        <div className="mt-2 sm:mt-3">
+          {meta && <p className="truncate font-mono text-[9px] tracking-[0.14em] text-faint uppercase sm:text-[10px] sm:tracking-[0.2em]">{meta}</p>}
+          <p className="mt-1 line-clamp-3 text-[13px] leading-snug font-medium transition-colors group-hover:text-accent-text sm:line-clamp-none sm:text-base">{title}</p>
         </div>
       )}
     </button>
@@ -56,18 +56,18 @@ export default function Spotlight() {
         </a>
       </div>
 
-      <div className="mt-14 grid gap-6 lg:grid-cols-[1.55fr_1fr]">
+      <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-[1.55fr_1fr]">
         <Reveal>
           <VideoTile id={md.messageVideo} title="The Untold Success Story of Rtn. P. Prasad" big />
         </Reveal>
         <Reveal delay={0.15}>
           <Tilt className="h-full rounded-[24px]">
-            <article className="relative h-full min-h-[420px] overflow-hidden rounded-[24px] border border-line bg-surface">
+            <article className="relative h-full min-h-[360px] overflow-hidden rounded-[24px] sm:min-h-[420px] border border-line bg-surface">
               <Img src={partnership.image.src} alt={partnership.image.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6 md:p-8">
                 <span className="inline-block rounded-full bg-accent px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-on-accent uppercase">{partnership.role}</span>
-                <h3 className="mt-3 text-4xl font-semibold tracking-[-0.015em]">{partnership.title}</h3>
+                <h3 className="mt-3 text-3xl font-semibold tracking-[-0.015em] sm:text-4xl">{partnership.title}</h3>
                 <p className="font-serif text-lg text-white/80 italic">{partnership.edition}</p>
                 <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-white/75">{partnership.text}</p>
               </div>
@@ -77,7 +77,7 @@ export default function Spotlight() {
       </div>
 
       <LayoutGroup>
-        <div className="no-scrollbar mt-16 flex gap-2 overflow-x-auto" role="tablist" aria-label="Video categories">
+        <div className="no-scrollbar -mx-[clamp(16px,4.5vw,72px)] mt-12 flex gap-2 overflow-x-auto px-[clamp(16px,4.5vw,72px)] sm:mt-16" role="tablist" aria-label="Video categories">
           {(['All', ...videoCategories] as const).map((c) => (
             <button
               key={c}
@@ -92,7 +92,7 @@ export default function Spotlight() {
             </button>
           ))}
         </div>
-        <motion.div layout className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {list.map((v, i) => (
               <motion.div

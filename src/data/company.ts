@@ -92,13 +92,14 @@ export type Stat = { value: number; suffix: string; label: string; source: strin
 
 export const stats: Stat[] = [
   { value: 10, suffix: 'M', label: 'sq. ft. area sold out', source: SOURCES.home, verified: true },
+  // 85+ and 8,500+ confirmed by the client on 11 Dec 2026 (sources had listed 30+ / 80+ / 85+ and 3,000 / 6,000+ / 8,500+)
+  { value: 85, suffix: '+', label: 'completed projects', source: SOURCES.md, verified: true },
+  { value: 8500, suffix: '+', label: 'happy customers', source: SOURCES.about, verified: true },
   { value: 20, suffix: '+', label: 'ongoing projects', source: SOURCES.home, verified: true },
-  { value: 1, suffix: 'M', label: 'sq. ft. area in pipeline', source: SOURCES.home, verified: true },
   { value: 100, suffix: '', label: 'plots sold in a single month', source: SOURCES.md, verified: true },
-  // ── Conflicting figures: hidden until confirmed (see report C2, C3, C5) ──
+  { value: 1, suffix: 'M', label: 'sq. ft. area in pipeline', source: SOURCES.home, verified: true },
+  // ── Conflicting figure: hidden until confirmed (see report C2) ──
   { value: 17, suffix: '+', label: 'years of experience', source: SOURCES.home, verified: false, note: '15 / 16+ / 17+ / 18+ across official sources' },
-  { value: 85, suffix: '+', label: 'projects completed', source: SOURCES.md, verified: false, note: '30+ / 80+ / 85+ across official sources' },
-  { value: 6000, suffix: '+', label: 'happy customers', source: SOURCES.about, verified: false, note: '3,000 / 6,000+ / 8,500+ across official sources' },
 ];
 
 export const verifiedStats = stats.filter((s) => s.verified);

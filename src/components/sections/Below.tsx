@@ -1,4 +1,5 @@
 import About, { HonoursStrip } from './About';
+import Numbers from './Numbers';
 import Vision from './Vision';
 import Ventures from './Ventures';
 import Projects from './Projects';
@@ -14,6 +15,7 @@ export default function Below() {
     <>
       <HonoursStrip />
       <About />
+      <Numbers />
       <Vision />
       <Ventures />
       <Projects />
