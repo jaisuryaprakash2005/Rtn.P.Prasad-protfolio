@@ -74,7 +74,6 @@ function FounderFilm() {
             <motion.video
               ref={video}
               src={md.walk.video}
-              poster={md.walk.poster}
               muted
               loop
               playsInline
