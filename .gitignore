@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 /.claude
+# Hostinger: the real enquiry settings and upload bundles never go in git
+i5-enquiry-config.php
+*.zip

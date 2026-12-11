@@ -49,7 +49,22 @@ npm run dev          # http://localhost:5173
 | `npm run check:links` | Requests every external URL and YouTube video the site uses and reports broken ones |
 | `npm run assets:fetch` | Downloads the official photos into `public/assets/` for self-hosting (see below) |
 
-## Deploy to Cloudflare Pages
+## Deploy to Hostinger (live at i5prasad.com)
+
+`npm run build` writes everything Hostinger needs into `dist/`: the site, `.htaccess` (routing, caching,
+security headers) and `api/investor-enquiry.php`, the PHP twin of `server/investorEnquiry.ts`, which
+validates against `api/enquiry-options.json` generated from `src/lib/investor/enquiry.ts`.
+The PHP sources live in `hostinger/`.
+
+1. **Files.** Either upload the contents of `dist/` into `public_html`, or let GitHub do it:
+   `.github/workflows/hostinger.yml` builds every push to `main` into the `hostinger` branch;
+   in hPanel → Advanced → Git, deploy branch `hostinger` into `public_html` and turn on auto deployment.
+2. **Enquiry settings.** Copy `hostinger/i5-enquiry-config.example.php` to `i5-enquiry-config.php`, fill in
+   the Resend key and recipients, and upload it one folder *above* `public_html`
+   (`domains/i5prasad.com/i5-enquiry-config.php`). It is gitignored; never commit it.
+3. Turn on hPanel → Security → SSL → Force HTTPS.
+
+## Deploy to Cloudflare Pages (previous host)
 
 1. Push this folder to a GitHub repository.
 2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
@@ -63,7 +78,7 @@ npm run dev          # http://localhost:5173
    - the canonical, `og:url` and JSON-LD `url` / `@id` values in `index.html`.
 
    For a one-off build you can override the sitemap address with a `SITE_URL` environment variable.
-   The site currently assumes `https://rtn-p-prasad-protfolio.jai-surya.workers.dev`.
+   The site currently assumes `https://i5prasad.com`.
 
 Client-side routes work without a `_redirects` file, because Cloudflare Pages serves `index.html` for unknown paths in a single-page app.
 `public/_headers` sets security headers and long caching for `/assets/*`.

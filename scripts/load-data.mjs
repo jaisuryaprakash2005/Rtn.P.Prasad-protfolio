@@ -8,8 +8,10 @@ import { pathToFileURL } from 'node:url';
 export async function loadData(root = process.cwd()) {
   const dir = mkdtempSync(join(tmpdir(), 'i5-data-'));
   const entry = join(dir, 'entry.ts');
-  const files = ['company', 'divisions', 'projects', 'awards', 'testimonials', 'media', 'leadership', 'investors'];
-  writeFileSync(entry, files.map((f) => `export * as ${f} from ${JSON.stringify(resolve(root, 'src/data', f + '.ts').replace(/\\/g, '/'))};`).join('\n'));
+  const files = ['company', 'divisions', 'projects', 'awards', 'testimonials', 'media', 'leadership', 'investors'].map((f) => [f, `src/data/${f}.ts`]);
+  // the enquiry form's options and limits, which the Hostinger PHP endpoint validates against
+  files.push(['enquiry', 'src/lib/investor/enquiry.ts']);
+  writeFileSync(entry, files.map(([name, file]) => `export * as ${name} from ${JSON.stringify(resolve(root, file).replace(/\\/g, '/'))};`).join('\n'));
   const out = join(dir, 'data.mjs');
   await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'silent', define: { 'import.meta.env': '{}' } });
   const mod = await import(pathToFileURL(out).href);

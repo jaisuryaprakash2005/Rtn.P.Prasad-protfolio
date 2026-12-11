@@ -28,7 +28,7 @@ export const SOURCES = {
 
 export const site = {
   /** Production URL used for canonical links, Open Graph and the sitemap. Change after deploying. */
-  url: 'https://rtn-p-prasad-protfolio.jai-surya.workers.dev',
+  url: 'https://i5prasad.com',
   /** This is Rtn. P. Prasad's personal portfolio site. */
   name: 'Rtn. P. Prasad',
   role: 'Founder & Chairman, i5 Group of Companies',

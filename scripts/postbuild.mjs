@@ -2,7 +2,7 @@
 // and dist/investors/index.html: the app shell with the Investor Relations page's own
 // title, description, canonical, Open Graph tags and structured data, so crawlers and
 // link previews see the right page before any JavaScript runs.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadData } from './load-data.mjs';
 
 const data = await loadData();
@@ -105,3 +105,23 @@ swap(
 mkdirSync('dist/investors', { recursive: true });
 writeFileSync('dist/investors/index.html', html);
 console.log(`investors/index.html written (${url})`);
+
+// ── Hostinger: Apache/LiteSpeed rules and the PHP enquiry endpoint ──
+// .htaccess routes /api/investor-enquiry to PHP and falls back to the app for other paths.
+// The PHP validates against the same options and limits the form uses, written here as JSON.
+const q = data.enquiry;
+const pick = (list, ...keys) => list.map((item) => Object.fromEntries(keys.map((k) => [k, item[k]])));
+const options = {
+  categories: pick(q.INVESTOR_CATEGORIES, 'value', 'label'),
+  interests: pick(q.INTEREST_AREAS, 'value', 'label'),
+  budgets: pick(q.BUDGETS, 'value', 'label'),
+  dialCodes: pick(q.DIAL_CODES, 'code', 'label', 'min', 'max'),
+  countries: pick(q.COUNTRIES, 'name'),
+  messageMax: q.MESSAGE_MAX,
+  minFillMs: q.MIN_FILL_MS,
+};
+mkdirSync('dist/api', { recursive: true });
+writeFileSync('dist/api/enquiry-options.json', JSON.stringify(options));
+copyFileSync('hostinger/api/investor-enquiry.php', 'dist/api/investor-enquiry.php');
+copyFileSync('hostinger/.htaccess', 'dist/.htaccess');
+console.log('Hostinger files written (.htaccess, api/investor-enquiry.php, api/enquiry-options.json)');
