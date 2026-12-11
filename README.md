@@ -111,7 +111,7 @@ YouTube videos play through `youtube-nocookie.com` and only load when someone pr
 
 ## Contact form
 
-The form validates input, then opens **WhatsApp** (+91 99621 67778) or the visitor's **email app** (projects@i5housing.in) with the message filled in.
+The form validates input, then opens **WhatsApp** (+91 99621 67778) or the visitor's **email app** (prasad.i5housing@gmail.com) with the message filled in.
 Nothing is sent to or stored on a server.
 To collect enquiries directly, connect a form service or a Cloudflare Pages Function in `src/pages/Contact.tsx`; this is open question 8 in the report.
 

@@ -349,7 +349,7 @@ export const faqs = [
 
 export const irContact = {
   heading: 'Let’s Discuss _Opportunities._',
-  /** No separate investor mailbox is published yet; this is the official company address. */
+  /** The contact email shown across the site (company.ts). */
   email: contact.email,
   phone: contact.phones[0],
   whatsapp: contact.whatsapp,

@@ -51,7 +51,7 @@ export const contact = {
     { label: '99621 67778', href: 'tel:+919962167778' },
   ],
   whatsapp: { label: '99621 67778', number: '919962167778' },
-  email: 'projects@i5housing.in',
+  email: 'prasad.i5housing@gmail.com',
   offices: [
     {
       name: 'Corporate Office',
