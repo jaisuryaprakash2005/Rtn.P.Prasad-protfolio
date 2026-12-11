@@ -154,7 +154,7 @@ export const verticals: Vertical[] = [
 export const strengths = [
   { icon: 'compass', title: 'Leadership and entrepreneurial vision', text: 'Founded and led by Rtn. P. Prasad, who grew the group from low-cost plots on Chennai’s outskirts into a multi-location real estate brand.' },
   { icon: 'building', title: 'Real estate industry experience', text: 'Building since 2010 and formally incorporated in 2015, with projects across Chennai and Tamil Nadu, from ECR and OMR to Oragadam and Maduranthakam.' },
-  { icon: 'layers', title: 'Multiple business verticals', text: 'Land development, construction and a flagship plotted community, under one group.' },
+  { icon: 'layers', title: 'Six group companies', text: 'Land development, construction and a flagship plotted community, supported by a property channel partner, a digital marketing agency and an event venue.' },
   { icon: 'users', title: 'Customer-focused development', text: about.commitment },
   { icon: 'route', title: 'Strategic growth opportunities', text: 'Active along Chennai’s southern growth corridors, including the GST Road corridor that is home to i5 Global City.' },
   { icon: 'trending', title: 'Long-term business expansion', text: 'A published ambition to rank among Tamil Nadu’s leading real estate brands by 2035, and India’s by 2045.' },
@@ -231,7 +231,7 @@ export const interestAreas = [
 ];
 
 export const interestNote =
-  'These are areas you can enquire about, not investment products. Nothing on this page is an offer of securities, deposits or units, and no return is promised or guaranteed. Any purchase or partnership is subject to a separate written agreement, due diligence and applicable law.';
+  'Nothing on this page is an offer of securities, deposits or units, and no return is promised or guaranteed. Any purchase or partnership is subject to a separate written agreement, due diligence and applicable law.';
 
 export const chairman = {
   heading: 'Leadership That _Thinks Beyond Today._',
@@ -263,7 +263,7 @@ export const chairman = {
       id: 'expansion',
       label: 'Expansion',
       title: 'Where the group is heading',
-      body: ['Growth is planned around the group’s three verticals, with the flagship i5 Global City on the GST Road corridor. Plans can change and are not commitments.'],
+      body: ['Growth is planned around the group’s real estate businesses, with the flagship i5 Global City on the GST Road corridor. Plans can change and are not commitments.'],
       list: ['i5 Global City Phase 1 at Maduranthakam – Thimmapuram, announced in 2026', 'A new corporate office in Valasaravakkam, opened in 2026', 'Construction services through i5 Builders alongside land development'],
     },
   ],
@@ -296,7 +296,7 @@ export const governance = [
   { id: 'corporate', title: 'Corporate information', status: 'published' as const, text: `${site.legalName}. Established in 2010, formally incorporated in 2015. Corporate office in Valasaravakkam, Chennai.`, link: { label: 'About the company', href: SOURCES.about } },
   { id: 'profile', title: 'Company profile', status: 'published' as const, text: about.intro, link: { label: 'i5housing.com/about', href: SOURCES.about } },
   { id: 'leadership', title: 'Leadership', status: 'published' as const, text: `${md.name}, ${md.title}. i5 Builders is led by its Managing Director, Mr. Hari Babu.`, link: { label: 'Leadership profile', href: SOURCES.md } },
-  { id: 'structure', title: 'Business structure', status: 'published' as const, text: 'Three verticals: i5 Housing & Properties (land development and sales), i5 Builders (construction) and i5 Global City (flagship plotted development).', link: null },
+  { id: 'structure', title: 'Business structure', status: 'published' as const, text: 'Six group companies. Real estate: i5 Housing & Properties (land development and sales), i5 Builders (construction) and i5 Global City (flagship plotted development). Sister companies: Probridge (property channel partner), SASA Digitals (digital marketing) and SASA Party Hall (event venue).', link: null },
   { id: 'compliance', title: 'Compliance information', status: 'pending' as const, text: 'Project approvals (DTCP / CMDA and RERA) are stated on each project’s official page. A consolidated list with registration numbers will be added here once verified.', link: null },
   { id: 'policies', title: 'Policies', status: 'pending' as const, text: 'Corporate policies will be published here once approved. Enquiries sent through this page are used only to respond to you.', link: null },
   { id: 'financials', title: 'Financial information', status: 'pending' as const, text: 'Financial information will be published here only when it has been officially approved for publication.', link: null },

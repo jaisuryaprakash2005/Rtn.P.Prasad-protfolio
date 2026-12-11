@@ -16,7 +16,7 @@ export const md = {
   /** Supplied clip of Rtn. P. Prasad walking the red carpet, cropped to 4:5 (public/media). */
   walk: { video: '/media/prasad-walk.mp4', poster: '/media/prasad-walk-poster.webp' },
   bio: [
-    'With a Bachelor’s Degree in Business Management, Mr. Prasad P is a results-driven entrepreneur with a long career in real estate sales and marketing. He has played multiple roles across verticals and leads the i5 Group of Companies with a vision to deliver affordable, transparent and value-driven real estate solutions across Tamil Nadu.',
+    'With a Bachelor’s Degree in Business Management, Rtn. P. Prasad is a results-driven entrepreneur with a long career in real estate sales and marketing. He has played multiple roles across verticals and leads the i5 Group of Companies with a vision to deliver affordable, transparent and value-driven real estate solutions across Tamil Nadu.',
     'Under his leadership, i5 Housing has grown from a startup into a multi-location brand with a growing reputation for trust and transparency.',
   ],
   milestones: [

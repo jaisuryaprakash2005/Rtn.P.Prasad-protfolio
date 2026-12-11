@@ -17,7 +17,7 @@ import {
   type FieldName,
   type InterestArea,
 } from '../../lib/investor/enquiry';
-import { submitEnquiry } from '../../lib/investor/submit';
+import { rememberSent, sentBefore, submitEnquiry } from '../../lib/investor/submit';
 import { useTheme } from '../../lib/theme';
 import { irContact } from '../../data/investors';
 import { Reveal } from '../ui/motion';
@@ -71,6 +71,8 @@ export default function InvestorEnquiryForm() {
   const [serverError, setServerError] = useState('');
   const [reference, setReference] = useState('');
   const [lastSent, setLastSent] = useState<{ name: string; reference: string } | null>(null);
+  /** Set when this email address has already sent an enquiry: shown in the form instead of sending again. */
+  const [duplicate, setDuplicate] = useState<{ email: string; reference: string } | null>(null);
   const [token, setToken] = useState('');
   const [tsReset, setTsReset] = useState(0);
   const [highlight, setHighlight] = useState(false);
@@ -125,6 +127,7 @@ export default function InvestorEnquiryForm() {
     const [result] = await Promise.all([submitEnquiry(payload), wait(MIN_STAGE_MS)]);
     setSubmitting(false);
     if (result.ok) {
+      rememberSent(values.email, result.reference);
       setReference(result.reference);
       setLastSent({ name: values.fullName, reference: result.reference });
       setStage('success');
@@ -133,6 +136,10 @@ export default function InvestorEnquiryForm() {
       setErrors({});
       setCodeTouched(false);
       startedAt.current = Date.now();
+    } else if (result.duplicate) {
+      rememberSent(values.email, '-');
+      setDuplicate({ email: values.email.trim().toLowerCase(), reference: '' });
+      setStage(null);
     } else {
       setServerError(result.message);
       if (result.fieldErrors) setErrors(result.fieldErrors);
@@ -157,6 +164,12 @@ export default function InvestorEnquiryForm() {
       el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
+    // one enquiry per email address; a failed attempt is never recorded, so it can be sent again
+    const earlier = sentBefore(values.email);
+    if (earlier) {
+      setDuplicate({ email: values.email.trim().toLowerCase(), reference: earlier === '-' ? '' : earlier });
+      return;
+    }
     if (TURNSTILE_SITE_KEY && !token) {
       setServerError('Please complete the security check above the button.');
       return;
@@ -178,6 +191,7 @@ export default function InvestorEnquiryForm() {
     'aria-describedby': errors[name] ? `ir-${name}-error` : undefined,
   });
   const errorCount = Object.values(errors).filter(Boolean).length;
+  const showDuplicate = !!duplicate && duplicate.email === values.email.trim().toLowerCase();
 
   return (
     <section id="ir-enquiry" aria-labelledby="ir-enquiry-title" className="relative overflow-hidden bg-surface py-24 md:py-32">
@@ -228,12 +242,36 @@ export default function InvestorEnquiryForm() {
             className={`relative rounded-[28px] border bg-[var(--ir-panel)] p-6 shadow-[0_40px_80px_-50px_rgba(81,65,59,0.55)] transition-[border-color,box-shadow] duration-700 sm:p-8 md:p-10 ${highlight ? 'border-[#8c6452] shadow-[0_0_0_6px_var(--glow)]' : 'border-line'}`}
           >
             <AnimatePresence>
-              {lastSent && stage === null && (
+              {lastSent && stage === null && !showDuplicate && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
                   <p role="status" className="mb-6 flex items-start gap-3 rounded-2xl bg-[#7bb662]/12 p-4 text-[14px] leading-snug">
                     <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#4f8f36]" aria-hidden="true" />
                     <span>
-                      Thank you, {lastSent.name.split(' ')[0]}. Your enquiry was received (reference <strong className="font-semibold tabular-nums">{lastSent.reference}</strong>). You can send another below.
+                      Thank you, {lastSent.name.split(' ')[0]}. Your enquiry was received (reference <strong className="font-semibold tabular-nums">{lastSent.reference}</strong>). Our Investor Relations team will contact you shortly.
+                    </span>
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {duplicate && showDuplicate && (
+                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
+                  <p role="status" className="mb-6 flex items-start gap-3 rounded-2xl border border-[#c9a08c]/40 bg-[#c9a08c]/12 p-4 text-[14px] leading-snug">
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#8c6452]" aria-hidden="true" />
+                    <span>
+                      We have already received an enquiry from <strong className="font-semibold break-all">{duplicate.email}</strong>
+                      {duplicate.reference && (
+                        <>
+                          {' '}
+                          (reference <strong className="font-semibold tabular-nums">{duplicate.reference}</strong>)
+                        </>
+                      )}
+                      . Our Investor Relations team will contact you shortly. To add anything, call{' '}
+                      <a href={irContact.phone.href} className="font-semibold underline underline-offset-2">
+                        {irContact.phone.label}
+                      </a>
+                      .
                     </span>
                   </p>
                 </motion.div>
@@ -403,7 +441,7 @@ export default function InvestorEnquiryForm() {
 
             <div className="mt-8 flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p id="ir-form-note" className="flex items-center gap-2 text-[12px] text-faint">
-                <Lock size={13} aria-hidden="true" /> Sent securely. Not stored in your browser.
+                <Lock size={13} aria-hidden="true" /> Sent securely to the i5 Investor Relations team.
               </p>
               <button
                 id="ir-submit"

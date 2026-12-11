@@ -256,4 +256,4 @@ export function parseEnquiry(raw: unknown): { ok: true; enquiry: Enquiry } | { o
 /** What POST /api/investor-enquiry answers. */
 export type EnquiryResponse =
   | { ok: true; reference: string }
-  | { ok: false; code: 'invalid' | 'spam' | 'verification' | 'not_configured' | 'delivery_failed' | 'rate_limited' | 'bad_request'; message: string; fieldErrors?: FieldErrors };
+  | { ok: false; code: 'invalid' | 'spam' | 'verification' | 'not_configured' | 'delivery_failed' | 'rate_limited' | 'bad_request' | 'duplicate'; message: string; fieldErrors?: FieldErrors };

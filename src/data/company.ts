@@ -28,7 +28,7 @@ export const SOURCES = {
 
 export const site = {
   /** Production URL used for canonical links, Open Graph and the sitemap. Change after deploying. */
-  url: 'https://i5-groups-website.pages.dev',
+  url: 'https://rtn-p-prasad-protfolio.jai-surya.workers.dev',
   /** This is Rtn. P. Prasad's personal portfolio site. */
   name: 'Rtn. P. Prasad',
   role: 'Founder & Chairman, i5 Group of Companies',
@@ -107,7 +107,7 @@ export const about = {
   intro:
     'Established in 2010 and formally incorporated in 2015, i5 Housing & Properties delivers DTCP and RERA-approved residential plots, villas, apartments and farmland across Chennai and Tamil Nadu.',
   journey:
-    'The journey of i5 Housing & Properties began with Mr. Prasad P, who founded the company to provide quality housing solutions. Starting with low-cost plots on the outskirts of Chennai, the company expanded its portfolio to a diverse range of residential and investment properties across Tamil Nadu, guided by integrity, transparency and customer-centricity.',
+    'The journey of i5 Housing & Properties began with Rtn. P. Prasad, who founded the company to provide quality housing solutions. Starting with low-cost plots on the outskirts of Chennai, the company expanded its portfolio to a diverse range of residential and investment properties across Tamil Nadu, guided by integrity, transparency and customer-centricity.',
   commitment:
     'Buying a home is a significant milestone. The team guides clients through every step of the property buying process, from legal vetting to loan syndication.',
   whyUs: [

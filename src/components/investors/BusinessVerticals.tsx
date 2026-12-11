@@ -23,11 +23,11 @@ function LogoPlaque({ v, i }: { v: Vertical; i: number }) {
         data-cursor="link"
         aria-label={`${v.name}: visit ${v.hrefLabel} (opens in a new tab)`}
         title={`Visit ${v.name}`}
-        className="group relative flex aspect-[16/9] items-center sm:aspect-[4/3] justify-center overflow-hidden rounded-[22px] bg-white shadow-[0_24px_50px_-30px_rgba(81,65,59,0.35),inset_0_0_0_1px_rgba(201,160,140,0.3)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-2 hover:shadow-[0_45px_80px_-35px_rgba(81,65,59,0.5),0_0_0_1px_rgba(201,160,140,0.75)] focus-visible:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c6452]"
+        className="group relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[16px] sm:rounded-[22px] bg-white shadow-[0_24px_50px_-30px_rgba(81,65,59,0.35),inset_0_0_0_1px_rgba(201,160,140,0.3)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-2 hover:shadow-[0_45px_80px_-35px_rgba(81,65,59,0.5),0_0_0_1px_rgba(201,160,140,0.75)] focus-visible:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c6452]"
         style={{ ['--hue' as string]: hue }}
       >
         {/* inner gold frame, drawn tighter on hover */}
-        <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[16px] border border-[#c9a08c]/25 transition-[inset,border-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:inset-2 group-hover:border-[#c9a08c]/60" />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-[12px] border border-[#c9a08c]/25 sm:inset-3 sm:rounded-[16px] transition-[inset,border-color] duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:inset-2 group-hover:border-[#c9a08c]/60" />
         {/* soft brand-coloured light behind the logo */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" style={{ background: `radial-gradient(60% 55% at 50% 45%, color-mix(in oklab, ${hue} 14%, transparent), transparent 70%)` }} />
         {/* light passing over the plaque */}
@@ -44,7 +44,7 @@ function LogoPlaque({ v, i }: { v: Vertical; i: number }) {
         {/* "visit" bar that rises on hover / focus */}
         <span
           aria-hidden="true"
-          className="absolute inset-x-5 bottom-5 flex translate-y-3 items-center justify-between border-t border-[#c9a08c]/40 pt-3 text-[11px] font-semibold tracking-[0.2em] text-[#51413b] uppercase opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+          className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between border-t border-[#c9a08c]/40 pt-2 text-[10px] sm:inset-x-5 sm:bottom-5 sm:pt-3 sm:text-[11px] font-semibold tracking-[0.2em] text-[#51413b] uppercase opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
         >
           <span>Visit website</span>
           <span className="grid h-8 w-8 place-items-center rounded-full bg-[#8c6452] text-white transition-transform duration-500 group-hover:rotate-45">
@@ -89,7 +89,7 @@ export default function BusinessVerticals() {
             </p>
           </div>
 
-          <ul className="relative mt-8 grid gap-5 sm:grid-cols-2 md:mt-10 lg:grid-cols-3 lg:gap-7">
+          <ul className="relative mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:mt-10 lg:grid-cols-3 lg:gap-7">
             {verticals.map((v, i) => (
               <LogoPlaque key={v.id} v={v} i={i} />
             ))}

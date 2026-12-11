@@ -9,6 +9,9 @@
  *   · email through Resend        RESEND_API_KEY + IR_NOTIFY_TO (+ IR_NOTIFY_FROM)
  *   · a webhook (CRM, Google Sheets via Apps Script, Zapier, Make…)   IR_WEBHOOK_URL (+ IR_WEBHOOK_SECRET)
  * The visitor is told it succeeded only if at least one channel accepted it.
+ * One enquiry per email address: Resend refuses a second email for the same address within
+ * 24 hours (an idempotency key), and the form remembers addresses it has sent from.
+ * A failed send is not remembered, so the visitor can simply try again.
  * With no channel configured the endpoint answers 503, and the form says so honestly.
  */
 import { MIN_FILL_MS, parseEnquiry, type Enquiry, type EnquiryResponse } from '../src/lib/investor/enquiry';
@@ -27,6 +30,15 @@ export type EnquiryEnv = {
   /** Comma-separated origins allowed to post, e.g. "https://i5groups.com". The site's own origin is always allowed. */
   IR_ALLOWED_ORIGINS?: string;
 };
+
+/** Thrown by a channel that has already delivered an enquiry from this email address. */
+export class DuplicateEnquiry extends Error {}
+
+/** A stable key per email address, so the same address cannot trigger a second email. */
+async function emailKey(email: string) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
+  return `investor-enquiry/${[...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
 
 export type Delivery = { name: string; send: (enquiry: Enquiry, reference: string, meta: Meta) => Promise<void> };
 export type Meta = { receivedAt: string; country: string | null; userAgent: string | null };
@@ -146,7 +158,7 @@ export function resendDelivery(env: EnquiryEnv): Delivery | null {
       const { subject, html, text } = buildEnquiryEmail(e, reference, meta);
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': await emailKey(e.email) },
         body: JSON.stringify({
           from: env.IR_NOTIFY_FROM || 'i5 Investor Relations <onboarding@resend.dev>',
           to,
@@ -156,6 +168,8 @@ export function resendDelivery(env: EnquiryEnv): Delivery | null {
           text,
         }),
       });
+      // 409: this address already sent an enquiry within Resend's 24-hour idempotency window
+      if (res.status === 409) throw new DuplicateEnquiry('already sent');
       if (!res.ok) throw new Error(`Resend answered ${res.status}`);
     },
   };
@@ -234,6 +248,9 @@ export async function handleInvestorEnquiry(request: Request, env: EnquiryEnv, e
   const reference = makeReference();
   const meta: Meta = { receivedAt: new Date().toISOString(), country: request.headers.get('CF-IPCountry'), userAgent: request.headers.get('User-Agent') };
   const results = await Promise.allSettled(deliveries.map((d) => d.send(parsed.enquiry, reference, meta)));
+  if (!results.some((r) => r.status === 'fulfilled') && results.some((r) => r.status === 'rejected' && r.reason instanceof DuplicateEnquiry)) {
+    return fail(409, 'duplicate', 'We have already received an enquiry from this email address. Our Investor Relations team will be in touch with you soon.');
+  }
   results.forEach((r, i) => r.status === 'rejected' && console.error(`[investor-enquiry] ${deliveries[i].name} delivery failed:`, r.reason));
   if (!results.some((r) => r.status === 'fulfilled')) {
     return fail(502, 'delivery_failed', 'We could not deliver your enquiry just now. Please try again in a moment, or call or email our team.');

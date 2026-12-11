@@ -205,7 +205,7 @@ export default function Projects() {
       </div>
       <Reveal delay={0.2} className="mt-8 max-w-[40ch] text-muted lg:mt-0">
         <p>
-          DTCP / CMDA and RERA-approved plots, villas, apartments and farmland from ECR and OMR to Oragadam and Maduranthakam. {showcase.length} live communities, and{' '}
+          DTCP / CMDA and RERA-approved plots, villas, apartments and farmland from ECR and OMR to Oragadam and Maduranthakam. {showcase.length} featured communities, and{' '}
           {completedArchive.length + projects.filter((p) => p.status === 'completed').length}+ completed.
         </p>
         {horizontal && <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">Keep scrolling →</p>}

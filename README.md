@@ -63,7 +63,7 @@ npm run dev          # http://localhost:5173
    - the canonical, `og:url` and JSON-LD `url` / `@id` values in `index.html`.
 
    For a one-off build you can override the sitemap address with a `SITE_URL` environment variable.
-   The site currently assumes `https://i5-groups-website.pages.dev`.
+   The site currently assumes `https://rtn-p-prasad-protfolio.jai-surya.workers.dev`.
 
 Client-side routes work without a `_redirects` file, because Cloudflare Pages serves `index.html` for unknown paths in a single-page app.
 `public/_headers` sets security headers and long caching for `/assets/*`.
